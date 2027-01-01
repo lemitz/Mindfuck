@@ -19,7 +19,11 @@ val keystorePath: String? = System.getenv("MINDFUCK_KEYSTORE_FILE")?.takeIf { it
 
 android {
     namespace = "com.mindfuck.app"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.mindfuck.app"
